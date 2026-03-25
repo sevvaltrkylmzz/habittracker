@@ -93,7 +93,7 @@ export default function ProfilePage() {
 
           <div className="hobbies-section">
             <div className="hobbies-header">
-              <label>Select Hobbies (max 5)</label>
+              <label>Select Hobbies - (max 5)</label>
               <span className="hobby-count">{selectedHobbies.length}/5</span>
             </div>
             <div className="tags-container">
