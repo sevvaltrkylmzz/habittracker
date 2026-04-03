@@ -13,7 +13,7 @@ export default function LoginPage() {
     setError('');
 
     if (!email || !password) {
-      setError('Please fill in all fields');
+      setError('Lütfen tüm alanları doldur');
       return;
     }
 
@@ -25,14 +25,11 @@ export default function LoginPage() {
     
     localStorage.setItem('habittracker_user', JSON.stringify(mockUser));
     
-    // Check if profile is complete
     const profile = localStorage.getItem('habittracker_profile');
     if (!profile) {
-      navigate('/profile');
+      navigate('/setup');
     } else {
-      // Future: navigate to dashboard
-      // For now, testing ends at profile
-      navigate('/profile'); 
+      navigate('/home');
     }
   };
 
@@ -40,13 +37,13 @@ export default function LoginPage() {
     <div className="auth-container">
       <div className="glass-card">
         <div className="form-header">
-          <h1>Welcome Back</h1>
-          <p>Log in to track your daily progress</p>
+          <h1>Tekrar Hoş Geldin</h1>
+          <p>Günlük ilerlemeni takip etmek için giriş yap</p>
         </div>
 
         <form onSubmit={handleLogin}>
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">E-posta</label>
             <input
               type="email"
               id="email"
@@ -58,7 +55,7 @@ export default function LoginPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">Şifre</label>
             <input
               type="password"
               id="password"
@@ -73,12 +70,12 @@ export default function LoginPage() {
 
           <button type="submit" className="btn-primary">
             <LogIn size={20} />
-            Sign In
+            Giriş Yap
           </button>
         </form>
 
         <div className="auth-footer">
-          Don't have an account? <Link to="/signup">Sign up</Link>
+          Hesabın yok mu? <Link to="/signup">Kayıt ol</Link>
         </div>
       </div>
     </div>

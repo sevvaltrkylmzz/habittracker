@@ -1,121 +1,159 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, User, Sparkles } from 'lucide-react';
-import './ProfilePage.css';
-
-const EMOJI_AVATARS = ['😎', '🎨', '🚀', '🌟', '🦊', '🎸', '🎮', '🪴', '📚', '⚡', '☕', '🧘'];
-const HOBBY_TAGS = ['Fitness', 'Reading', 'Gaming', 'Cooking', 'Music', 'Art', 'Coding', 'Photography', 'Travel', 'Gardening', 'Yoga', 'Writing'];
+import { LogOut, Settings, ChevronRight, Edit3 } from 'lucide-react';
+import XPBar from '../components/XPBar';
+import StreakCounter from '../components/StreakCounter';
+import AchievementBadge from '../components/AchievementBadge';
+import { useGameState } from '../hooks/useGameState';
+import { useHabits } from '../hooks/useHabits';
+import { useChallenges } from '../hooks/useChallenges';
+import { ACHIEVEMENTS } from '../data/achievements';
+import { REWARD_POOL } from '../data/rewards';
+import { getLastNDays, getTodayKey } from '../utils/dateUtils';
 
 export default function ProfilePage() {
-  const [name, setName] = useState('');
-  const [avatar, setAvatar] = useState(EMOJI_AVATARS[0]);
-  const [selectedHobbies, setSelectedHobbies] = useState([]);
   const navigate = useNavigate();
+  const { gameState, xpProgress, currentStreak } = useGameState();
+  const { habits } = useHabits();
+  const { activeChallenges, completedChallenges } = useChallenges();
+  const [profile, setProfile] = useState(null);
 
   useEffect(() => {
-    // Pre-fill name if available
-    const userData = localStorage.getItem('habittracker_user');
-    if (userData) {
-      const parsed = JSON.parse(userData);
-      if (parsed.name) setName(parsed.name);
-    }
+    const p = localStorage.getItem('habittracker_profile');
+    if (p) setProfile(JSON.parse(p));
   }, []);
 
-  const toggleHobby = (hobby) => {
-    if (selectedHobbies.includes(hobby)) {
-      setSelectedHobbies(selectedHobbies.filter(h => h !== hobby));
-    } else {
-      if (selectedHobbies.length < 5) {
-        setSelectedHobbies([...selectedHobbies, hobby]);
-      }
-    }
+  const equippedTitle = gameState.equippedTitle
+    ? REWARD_POOL.find(r => r.id === gameState.equippedTitle)?.titleText
+    : null;
+
+  const equippedBadge = gameState.equippedBadge
+    ? REWARD_POOL.find(r => r.id === gameState.equippedBadge)?.icon
+    : null;
+
+  const last30Days = getLastNDays(30);
+  const completionDates = gameState.completionDays || [];
+
+  const handleLogout = () => {
+    localStorage.removeItem('habittracker_user');
+    navigate('/login');
   };
 
-  const handleSaveProfile = (e) => {
-    e.preventDefault();
-    
-    if (!name.trim()) return;
-
-    const profileData = {
-      name,
-      avatar,
-      hobbies: selectedHobbies,
-      completedSetup: true
-    };
-    
-    localStorage.setItem('habittracker_profile', JSON.stringify(profileData));
-    
-    // In a real app we'd navigate to Dashboard here, but for phase 1 we'll just show success
-    alert('Profile saved successfully! Ready for the next phase.');
-  };
+  const unlockedAchievements = ACHIEVEMENTS.filter(a => gameState.unlockedAchievements.includes(a.id));
 
   return (
-    <div className="auth-container">
-      <div className="glass-card profile-card">
-        <div className="form-header">
-          <h1>Setup Your Profile</h1>
-          <p>Personalize your experience</p>
+    <div className="page profile-page-view">
+      {/* Profile Header */}
+      <div className="profile-header-section">
+        <div className="profile-avatar-wrap">
+          <div className="profile-avatar-large" style={{ borderColor: xpProgress.rank.color }}>
+            {profile?.avatar || '😎'}
+          </div>
+          <div className="profile-rank-badge-large" style={{ background: xpProgress.rank.color }}>
+            {xpProgress.rank.icon}
+          </div>
         </div>
+        <h1 className="profile-display-name">{profile?.name || 'Şampiyon'}</h1>
+        {equippedTitle && <span className="profile-title-text">{equippedTitle}</span>}
+        {equippedBadge && <span className="profile-equipped-badge">{equippedBadge}</span>}
 
-        <form onSubmit={handleSaveProfile}>
-          <div className="avatar-section">
-            <div className="current-avatar">{avatar}</div>
-            <p className="section-label">Choose an Avatar</p>
-            <div className="emoji-grid">
-              {EMOJI_AVATARS.map((emoji) => (
-                <button
-                  key={emoji}
-                  type="button"
-                  className={`emoji-btn ${avatar === emoji ? 'selected' : ''}`}
-                  onClick={() => setAvatar(emoji)}
-                >
-                  {emoji}
-                </button>
-              ))}
-            </div>
+        <div className="profile-quick-stats">
+          <StreakCounter streak={currentStreak} />
+          <div className="stat-item">
+            <span className="stat-value">{gameState.longestStreak || 0}</span>
+            <span className="stat-label">En İyi Seri</span>
           </div>
+          <div className="stat-item">
+            <span className="stat-value">{gameState.totalHabitsCompleted}</span>
+            <span className="stat-label">Tamamlanan</span>
+          </div>
+        </div>
+      </div>
 
-          <div className="form-group">
-            <label htmlFor="name">Display Name</label>
-            <div className="input-with-icon">
-              <User size={18} className="input-icon" />
-              <input
-                type="text"
-                id="name"
-                className="form-input icon-padded"
-                placeholder="What should we call you?"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
+      {/* XP */}
+      <XPBar xpProgress={xpProgress} />
+
+      {/* Hobbies */}
+      {profile?.hobbies?.length > 0 && (
+        <div className="profile-section">
+          <h2 className="profile-section-title">Hobiler & İlgi Alanları</h2>
+          <div className="profile-hobbies">
+            {profile.hobbies.map(h => (
+              <span key={h} className="hobby-pill">{h}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Heatmap */}
+      <div className="profile-section">
+        <h2 className="profile-section-title">Son 30 Gün</h2>
+        <div className="heatmap-grid">
+          {last30Days.map(day => {
+            const isCompleted = completionDates.includes(day);
+            const isToday = day === getTodayKey();
+            return (
+              <div
+                key={day}
+                className={`heatmap-cell ${isCompleted ? 'active' : ''} ${isToday ? 'today' : ''}`}
+                title={day}
               />
-            </div>
-          </div>
+            );
+          })}
+        </div>
+      </div>
 
-          <div className="hobbies-section">
-            <div className="hobbies-header">
-              <label>Select Hobbies - (max 5)</label>
-              <span className="hobby-count">{selectedHobbies.length}/5</span>
+      {/* Active Habits */}
+      <div className="profile-section">
+        <h2 className="profile-section-title">Aktif Alışkanlıklar</h2>
+        <div className="profile-habits-list">
+          {habits.filter(h => !h.paused).slice(0, 5).map(h => (
+            <div key={h.id} className="profile-habit-item">
+              <span>{h.icon} {h.name}</span>
             </div>
-            <div className="tags-container">
-              {HOBBY_TAGS.map((hobby) => (
-                <button
-                  key={hobby}
-                  type="button"
-                  className={`hobby-tag ${selectedHobbies.includes(hobby) ? 'selected' : ''}`}
-                  onClick={() => toggleHobby(hobby)}
-                  disabled={!selectedHobbies.includes(hobby) && selectedHobbies.length >= 5}
-                >
-                  {hobby}
-                </button>
-              ))}
-            </div>
-          </div>
+          ))}
+          {habits.filter(h => !h.paused).length === 0 && <p className="muted-text">Aktif alışkanlık yok</p>}
+        </div>
+      </div>
 
-          <button type="submit" className="btn-primary">
-            <Sparkles size={20} />
-            Complete Setup
-          </button>
-        </form>
+      {/* Challenges */}
+      <div className="profile-section">
+        <h2 className="profile-section-title">Meydan Okumalar</h2>
+        <div className="profile-challenges-summary">
+          <div className="stat-item">
+            <span className="stat-value">{activeChallenges.length}</span>
+            <span className="stat-label">Aktif</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-value">{completedChallenges.length}</span>
+            <span className="stat-label">Tamamlanan</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Achievements Showcase */}
+      {unlockedAchievements.length > 0 && (
+        <div className="profile-section">
+          <h2 className="profile-section-title">Başarılar ({unlockedAchievements.length}/{ACHIEVEMENTS.length})</h2>
+          <div className="profile-achievements-row">
+            {unlockedAchievements.slice(0, 8).map(a => (
+              <AchievementBadge key={a.id} achievement={a} unlocked compact />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Actions */}
+      <div className="profile-actions">
+        <button className="profile-action-btn" onClick={() => navigate('/settings')}>
+          <Settings size={18} /> Ayarlar <ChevronRight size={16} />
+        </button>
+        <button className="profile-action-btn" onClick={() => navigate('/setup')}>
+          <Edit3 size={18} /> Profili Düzenle <ChevronRight size={16} />
+        </button>
+        <button className="profile-action-btn logout" onClick={handleLogout}>
+          <LogOut size={18} /> Çıkış Yap
+        </button>
       </div>
     </div>
   );

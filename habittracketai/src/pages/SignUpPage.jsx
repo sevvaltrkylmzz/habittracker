@@ -15,12 +15,12 @@ export default function SignUpPage() {
     setError('');
 
     if (!name || !email || !password || !confirmPassword) {
-      setError('Please fill in all fields');
+      setError('Lütfen tüm alanları doldur');
       return;
     }
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match');
+      setError('Şifreler eşleşmiyor');
       return;
     }
 
@@ -34,21 +34,20 @@ export default function SignUpPage() {
     // Automatically log in on signup
     localStorage.setItem('habittracker_user', JSON.stringify(mockUser));
     
-    // Force to profile setup next
-    navigate('/profile');
+    navigate('/setup');
   };
 
   return (
     <div className="auth-container">
       <div className="glass-card">
         <div className="form-header">
-          <h1>Create Account</h1>
-          <p>Start your hobby tracking journey</p>
+          <h1>Hesap Oluştur</h1>
+          <p>Alışkanlık takibi yolculuğuna başla</p>
         </div>
 
         <form onSubmit={handleSignUp}>
           <div className="form-group">
-            <label htmlFor="name">Full Name</label>
+            <label htmlFor="name">Ad Soyad</label>
             <input
               type="text"
               id="name"
@@ -60,7 +59,7 @@ export default function SignUpPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">E-posta</label>
             <input
               type="email"
               id="email"
@@ -72,7 +71,7 @@ export default function SignUpPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">Şifre</label>
             <input
               type="password"
               id="password"
@@ -84,7 +83,7 @@ export default function SignUpPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
+            <label htmlFor="confirmPassword">Şifreyi Onayla</label>
             <input
               type="password"
               id="confirmPassword"
@@ -99,12 +98,12 @@ export default function SignUpPage() {
 
           <button type="submit" className="btn-primary">
             <UserPlus size={20} />
-            Sign Up
+            Kayıt Ol
           </button>
         </form>
 
         <div className="auth-footer">
-          Already have an account? <Link to="/login">Log in</Link>
+          Zaten hesabın var mı? <Link to="/login">Giriş yap</Link>
         </div>
       </div>
     </div>

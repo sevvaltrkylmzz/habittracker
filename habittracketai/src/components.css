@@ -1,0 +1,124 @@
+/* ===== CHALLENGE CARDS ===== */
+.challenges-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+.challenge-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: all 0.25s; }
+.challenge-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.challenge-card-header { padding: 1rem 1rem 0.75rem; display: flex; justify-content: space-between; align-items: flex-start; }
+.challenge-emoji { font-size: 2rem; }
+.challenge-badge-row { display: flex; gap: 0.4rem; align-items: center; }
+.difficulty-badge { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 6px; letter-spacing: 0.5px; }
+.difficulty-badge.easy { background: rgba(34,197,94,0.2); color: #22c55e; }
+.difficulty-badge.medium { background: rgba(245,158,11,0.2); color: #f59e0b; }
+.difficulty-badge.hard { background: rgba(239,68,68,0.2); color: #ef4444; }
+.difficulty-badge.extreme { background: rgba(220,38,38,0.25); color: #dc2626; }
+.challenge-duration { font-size: 0.65rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 0.2rem; }
+.challenge-card-body { padding: 0 1rem 1rem; }
+.challenge-card-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.challenge-card-desc { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 0.75rem; }
+.challenge-active-progress { display: flex; flex-direction: column; }
+.challenge-progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-bottom: 0.35rem; }
+.challenge-progress-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+.challenge-day-counter { font-size: 0.7rem; color: var(--text-secondary); font-weight: 500; }
+.challenge-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.challenge-xp-label { font-size: 0.75rem; color: var(--warning); font-weight: 600; display: flex; align-items: center; gap: 0.2rem; }
+.challenge-view-btn { font-size: 0.75rem; color: var(--primary-color); display: flex; align-items: center; gap: 0.15rem; }
+
+/* Challenge Detail */
+.challenge-detail-page { padding: 0 !important; }
+.challenge-detail-header { padding: 1.25rem 1.25rem 2rem; position: relative; }
+.back-btn-light { background: rgba(0,0,0,0.3); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px); }
+.challenge-detail-hero { text-align: center; margin-top: 0.5rem; }
+.challenge-detail-emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+.challenge-detail-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+.challenge-detail-meta { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+.meta-item { font-size: 0.7rem; color: rgba(255,255,255,0.8); display: flex; align-items: center; gap: 0.2rem; background: rgba(0,0,0,0.2); padding: 0.2rem 0.5rem; border-radius: 6px; }
+.challenge-progress-section { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem; background: var(--card-bg); margin: 0 1.25rem; border-radius: var(--radius); border: 1px solid var(--card-border); }
+.challenge-progress-info h3 { font-size: 1rem; font-weight: 700; }
+.challenge-progress-motivate { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.2rem; }
+.challenge-section { padding: 1rem 1.25rem; }
+.challenge-section-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; color: #d4d4e0; }
+.challenge-description { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+.benefits-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.benefit-tag { font-size: 0.75rem; color: var(--success); background: rgba(34,197,94,0.1); padding: 0.3rem 0.65rem; border-radius: 6px; }
+.rules-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.rule-item { font-size: 0.8rem; color: var(--text-secondary); padding-left: 1.2rem; position: relative; line-height: 1.4; }
+.rule-item::before { content: '•'; position: absolute; left: 0; color: var(--primary-color); font-weight: 700; }
+.challenge-tasks-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.challenge-task { display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.85rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; }
+.challenge-task:hover { background: rgba(255,255,255,0.07); }
+.challenge-task.done { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.06); }
+.task-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+.task-check.checked { animation: checkPop 0.3s ease; }
+.task-icon { font-size: 1.1rem; }
+.task-name { font-size: 0.85rem; font-weight: 500; }
+.task-name.completed { text-decoration: line-through; opacity: 0.6; }
+.milestones-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.milestone-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-sm); }
+.milestone-item.reached { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.06); }
+.milestone-icon { font-size: 1.3rem; }
+.milestone-name { font-size: 0.8rem; font-weight: 600; }
+.milestone-meta { font-size: 0.65rem; color: var(--text-secondary); }
+.milestone-info { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; }
+.milestone-check { color: var(--warning); }
+.challenge-actions { padding: 1rem 1.25rem 2rem; }
+.btn-leave { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+
+/* ===== REWARDS PAGE ===== */
+.rewards-tabs { display: flex; gap: 0.25rem; padding: 0.25rem; background: var(--card-bg); border-radius: var(--radius); margin-bottom: 1rem; overflow-x: auto; }
+.rewards-tab { flex: 1; padding: 0.55rem 0.5rem; border: none; background: transparent; color: var(--text-secondary); font-size: 0.7rem; font-weight: 600; font-family: inherit; cursor: pointer; border-radius: 0.6rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.3rem; white-space: nowrap; }
+.rewards-tab.active { background: var(--primary-color); color: white; }
+.rewards-content { min-height: 200px; }
+.achievements-summary { text-align: center; margin-bottom: 1.25rem; }
+.achievements-count { font-size: 1.75rem; font-weight: 800; display: block; }
+.achievements-label { font-size: 0.75rem; color: var(--text-secondary); }
+.achievements-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+.rewards-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Achievement Badge */
+.achievement-badge { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-sm); transition: all 0.2s; }
+.achievement-badge.locked { opacity: 0.5; }
+.achievement-badge.unlocked { border-color: rgba(255,255,255,0.12); }
+.achievement-icon-wrap { width: 44px; height: 44px; border-radius: 50%; border: 2px solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: hidden; }
+.achievement-icon-lg { font-size: 1.3rem; }
+.achievement-shine { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%); animation: shine 3s infinite; }
+@keyframes shine { 0% { transform: translateX(-100%) rotate(45deg); } 100% { transform: translateX(100%) rotate(45deg); } }
+.achievement-info { display: flex; flex-direction: column; gap: 0.1rem; }
+.achievement-name { font-size: 0.85rem; font-weight: 600; }
+.achievement-desc { font-size: 0.7rem; color: var(--text-secondary); }
+.achievement-rarity { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.achievement-badge-compact { width: 40px; height: 40px; border-radius: 50%; border: 2px solid; display: flex; align-items: center; justify-content: center; transition: all 0.2s; background: var(--card-bg); }
+.achievement-badge-compact.locked { opacity: 0.4; }
+.achievement-icon { font-size: 1.1rem; }
+
+/* Reward Card */
+.reward-card { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: var(--card-bg); border: 1px solid; border-radius: var(--radius-sm); position: relative; overflow: hidden; transition: all 0.2s; }
+.reward-card.equipped { box-shadow: 0 0 12px var(--primary-glow); }
+.reward-card-glow { position: absolute; top: 0; left: 0; width: 4px; height: 100%; opacity: 0.6; }
+.reward-icon-wrap { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border-radius: 10px; }
+.reward-icon { font-size: 1.3rem; }
+.reward-info { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; }
+.reward-name { font-size: 0.85rem; font-weight: 600; }
+.reward-desc { font-size: 0.7rem; color: var(--text-secondary); }
+.reward-rarity-tag { font-size: 0.55rem; font-weight: 700; text-transform: uppercase; padding: 0.1rem 0.4rem; border-radius: 4px; display: inline-block; width: fit-content; margin-top: 0.15rem; letter-spacing: 0.5px; }
+.reward-equip-btn { padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.reward-equip-btn.active { background: var(--primary-color); border-color: var(--primary-color); }
+
+/* Mystery Chest */
+.mystery-chest { text-align: center; padding: 2rem 1rem; }
+.chest-icon { font-size: 4rem; display: block; margin-bottom: 0.75rem; }
+.chest-icon.clickable { cursor: pointer; transition: transform 0.2s; }
+.chest-icon.clickable:hover { transform: scale(1.1); }
+.chest-icon.shaking { animation: shake 0.4s ease infinite; }
+@keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.chest-label { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+.chest-sublabel { font-size: 0.8rem; color: var(--text-secondary); }
+.chest-open-btn { margin-top: 1rem; padding: 0.7rem 2rem; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border: none; color: white; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; animation: glowPulse 2s infinite; }
+.chest-opening { text-align: center; }
+.chest-sparkles { font-size: 2rem; animation: pulse 0.5s ease infinite; }
+.chest-revealed { text-align: center; animation: fadeIn 0.5s ease; }
+.chest-reward-glow { width: 80px; height: 80px; margin: 0 auto 0.5rem; border-radius: 50%; background: var(--rarity-color); filter: blur(30px); opacity: 0.3; }
+.chest-reward-icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+.chest-reward-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+.chest-reward-rarity { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.chest-reward-desc { font-size: 0.85rem; color: var(--text-secondary); margin: 0.5rem 0 1rem; }
+.chest-claim-btn { padding: 0.7rem 2rem; background: var(--primary-color); border: none; color: white; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.mystery-chest.claimed .chest-icon { filter: grayscale(0.5); opacity: 0.6; }
